@@ -64,6 +64,77 @@ SET_FEATURE(1, [cmd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00])
 # cmd tested: 0x00, 0x01, 0x02, 0x10, 0x80, 0xFF - all accepted
 ```
 
+### Report IDs 2 et 3
+
+Également acceptés par le firmware mais fonction inconnue.
+
+---
+
+## HID Report Descriptor
+
+Le descriptor HID fait 77 bytes et définit la structure suivante :
+
+```
+Raw descriptor (hex):
+0000: 05 03 09 06 A1 01 06 00 FF 09 01 A1 02 06 00 FF
+0010: 09 55 15 00 26 FF 00 75 08 95 01 B1 82 05 01 09
+0020: 3A 27 00 00 00 80 27 FF FF FF 7F 75 20 95 0B 81
+0030: 02 09 3B 15 00 26 FF 00 75 08 95 0C 81 02 09 3B
+0040: 15 00 26 FF 00 75 08 95 08 91 82 C0 C0
+```
+
+### Structure Parsée
+
+```
+Usage Page: 3 (Desktop)
+Usage: 6 (Keyboard - repurposed)
+Collection: Application
+  Usage Page: 0xFF00 (Vendor Specific)
+  Usage: 1
+  Collection: Logical
+    Usage Page: 0xFF00 (Vendor Specific)
+    Usage: 0x55
+    Logical Min: 0
+    Logical Max: 255
+    Report Size: 8 bits
+    Report Count: 1
+    Feature: Variable (1 byte - Status/Control)
+    
+    Usage Page: 1 (Generic Desktop)
+    Usage: 0x3A (Rx - rotation)
+    Logical Min: -2147483648
+    Logical Max: 2147483647
+    Report Size: 32 bits
+    Report Count: 11
+    Input: Variable (44 bytes - IMU int32 data)
+    
+    Usage: 0x3B (Ry)
+    Logical Min: 0
+    Logical Max: 255
+    Report Size: 8 bits
+    Report Count: 12
+    Input: Variable (12 bytes - Status/flags)
+    
+    Usage: 0x3B (Ry)
+    Logical Min: 0
+    Logical Max: 255
+    Report Size: 8 bits
+    Report Count: 8
+    Output: Variable (8 bytes - Commands)
+  End Collection
+End Collection
+```
+
+### Summary
+
+| Type | Usage | Size | Description |
+|------|-------|------|-------------|
+| Feature | 0x55 | 1 byte | Control (wake/sleep status) |
+| Input | 0x3A | 44 bytes | 11 × int32 IMU values |
+| Input | 0x3B | 12 bytes | Status/flags |
+| Output | 0x3B | 8 bytes | Commands |
+| **Total Input** | | **56 bytes** | Matches observed data |
+
 ---
 
 ## Input Reports - IMU Data

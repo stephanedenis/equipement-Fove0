@@ -1,0 +1,95 @@
+;*******************************************************************************
+;*                                                                             *
+;* Copyright (c) 2015 STMicroelectronics                                       *
+;*                                                                             *
+;* Licensed under MCD-ST Liberty SW License Agreement V2, (the "License");     *
+;* You may not use this file except in compliance with the License.            *
+;* You may obtain a copy of the License at:                                    *
+;*                                                                             *
+;*        http://www.st.com/software_license_agreement_liberty_v2              *
+;*                                                                             *
+;* Unless required by applicable law or agreed to in writing, software         *
+;* distributed under the License is distributed on an "AS IS" BASIS,           *
+;* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.    *
+;* See the License for the specific language governing permissions and         *
+;* limitations under the License.                                              *
+;*                                                                             *
+;*******************************************************************************
+
+; FOVE0.inf
+
+[Version]
+Signature="$CHICAGO$"
+Class=USB
+ClassGUID={36FC9E60-C465-11CF-8056-444553540000}
+Provider=%ProviderName%
+DriverVer=12/22/2016,3.0.5.0
+CatalogFile=FOVE0.cat
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Manufacturer]
+%MfgName%=Mfg0,NTx86,NTamd64
+
+[Mfg0.NTx86]
+%USB\VID_2D3C&PID_0001_DeviceDesc%=STTub30.Device, USB\VID_2D3C&PID_0001
+
+[Mfg0.NTamd64]
+%USB\VID_2D3C&PID_0001_DeviceDesc%=STTub30.Device, USB\VID_2D3C&PID_0001
+
+[DestinationDirs]
+STTub30.Files.Ext.NT     = 10,System32\Drivers
+
+[SourceDisksNames]
+1="ST Tube Driver 3.0 disk",,,\x86
+
+[SourceDisksFiles]
+STTub30.sys=1,
+
+[SourceDisksNames.x86]
+1="ST Tube Driver 3.0 disk",,,\x86
+
+[SourceDisksFiles.x86]
+STTub30.sys=1,
+
+[SourceDisksNames.amd64]
+1="ST Tube Driver 3.0 disk",,,\x64
+
+[SourceDisksFiles.amd64]
+STTub30.sys=1,
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; WINDOWS 2000
+
+[STTub30.Device.NT]
+CopyFiles=STTub30.Files.Ext.NT
+
+[STTub30.Files.Ext.NT]
+STTub30.sys
+
+[STTub30.Device.NT.Services]
+Addservice = STTub30, 0x00000002, STTub30.AddService
+
+[STTub30.AddService]
+DisplayName    = %SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %10%\System32\Drivers\STTub30.sys
+;LoadOrderGroup = Base
+AddReg=STTub30.AddLicences
+
+[STTub30.AddLicences]
+; LICENCE INFO 
+; 2D3C_0001
+HKR,bb18c4820c7864f1,"{552BCE5B-CFE9-4ec0-9CA3-0F971AF3827F}",, ""
+;---------------------------------------------------------------;
+
+[Strings]
+ProviderName="FOVE, Inc."
+MfgName="FOVE, Inc."
+
+USB\VID_2D3C&PID_0001_DeviceDesc="FOVE HMD in DFU Mode"
+
+SvcDesc="USB Driver v3.0.5.0 for FOVE HMD device"
